@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>种子产量与抗病性预测系统</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:Arial;padding:2rem;background:#f5f5f5}
+        .container{max-width:700px;margin:0 auto;background:white;padding:2rem;border-radius:10px;box-shadow:0 0 10px #00000010}
+        h1{text-align:center;color:#333;margin-bottom:1.5rem}
+        .upload{margin:2rem 0}
+        input{padding:.5rem;width:100%}
+        button{background:#4285f4;color:white;border:none;padding:.8rem 1.5rem;border-radius:5px;margin-top:1rem;width:100%;font-size:16px}
+        .result{margin-top:2rem;padding:1rem;background:#e8f0fe;border-radius:8px}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>种子产量与抗病性预测系统</h1>
+        <div class="upload">
+            <input type="file" id="fileInput" accept=".csv">
+            <button onclick="upload()">上传并预测</button>
+        </div>
+        <div class="result" id="result" style="display:none"></div>
+    </div>
+
+    <script>
+        async function upload() {
+            const file = document.getElementById('fileInput').files[0]
+            if (!file) return alert('请选择CSV文件')
+            const formData = new FormData()
+            formData.append('file', file)
+
+            const res = await fetch('https://你的render域名.onrender.com/predict', {
+                method: 'POST',
+                body: formData
+            })
+
+            const data = await res.json()
+            const r = document.getElementById('result')
+            r.style.display = 'block'
+            r.innerHTML = `
+                <h3>预测结果</h3>
+                <p>预计产量：${data.yield_rate} kg/亩</p >
+                <p>抗病性指数：${data.disease_resistance}</p >
+                <p>综合评级：${data.grade}</p >
+            `
+        }
+    </script>
+</body>
+</html>
